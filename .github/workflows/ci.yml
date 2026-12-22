@@ -1,0 +1,44 @@
+name: Integracion continua
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, sqlite3, zip
+
+      - name: Instalar dependencias Laravel
+        run: composer install --working-dir=backend --no-interaction --prefer-dist
+
+      - name: Configurar Laravel
+        run: |
+          cp backend/.env.example backend/.env
+          cd backend
+          php artisan key:generate
+
+      - name: Ejecutar pruebas backend
+        run: cd backend && php artisan test
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias frontend
+        run: npm ci --prefix frontend
+
+      - name: Compilar frontend
+        run: npm run build --prefix frontend
