@@ -1,0 +1,49 @@
+
+services:
+  db:
+    image: mariadb:11.4
+    container_name: encuesta_db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root123
+      MARIADB_DATABASE: encuesta
+      MARIADB_USER: encuesta_user
+      MARIADB_PASSWORD: encuesta123
+    ports:
+      - "3307:3306"
+    volumes:
+      - datos_mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: encuesta_backend
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./backend:/var/www/html
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      CACHE_STORE: file
+      SESSION_DRIVER: cookie
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: encuesta
+      DB_USERNAME: encuesta_user
+      DB_PASSWORD: encuesta123
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  datos_mariadb:

@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f3f5fa;
+  color: #202b43;
+}
+
+.pagina {
+  min-height: 100vh;
+  padding: 55px 20px;
+}
+
+.encabezado {
+  max-width: 850px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 9px 17px;
+  background: #e6eaff;
+  color: #4658c9;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.encabezado h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+  margin: 22px 0 14px;
+  color: #17233e;
+}
+
+.encabezado p {
+  color: #718096;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.formulario {
+  max-width: 760px;
+  margin: auto;
+  background: white;
+  padding: 38px;
+  border-radius: 20px;
+  box-shadow: 0 12px 45px rgba(31, 45, 80, 0.07);
+}
+
+.formulario h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+  color: #202b43;
+}
+
+.descripcion {
+  color: #8490a5;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.campo {
+  margin-bottom: 25px;
+}
+
+.campo label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 11px;
+  line-height: 1.6;
+}
+
+.obligatorio {
+  color: #e34b63;
+}
+
+.campo textarea {
+  width: 100%;
+  min-height: 95px;
+  padding: 15px;
+  border: 1px solid #dce2ed;
+  border-radius: 11px;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.campo textarea:focus {
+  border-color: #6575df;
+  box-shadow: 0 0 0 3px rgba(101, 117, 223, 0.12);
+}
+
+.campo textarea::placeholder {
+  color: #aab3c3;
+}
+
+.boton {
+  width: 100%;
+  padding: 17px;
+  background: #5265d8;
+  border: none;
+  border-radius: 11px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.boton:hover {
+  background: #3d50c2;
+  transform: translateY(-2px);
+}
+
+footer {
+  text-align: center;
+  margin: 35px 0 10px;
+  color: #9aa4b5;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .pagina {
+    padding: 35px 14px;
+  }
+
+  .formulario {
+    padding: 24px 18px;
+  }
+}
